@@ -1,0 +1,564 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); /* Tonos más suaves */
+    min-height: 100vh;
+    color: #343a40; /* Color de texto más oscuro para contraste */
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px; /* Ligeramente más padding */
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 40px; /* Más espacio */
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 50px; /* Más padding */
+    border-radius: 25px; /* Bordes más redondeados */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1); /* Sombra más genérica y sutil */
+    border: 1px solid #dee2e6; /* Borde más suave */
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px; /* Borde superior más grueso */
+    background: linear-gradient(90deg, #007bff, #6610f2, #007bff); /* Color de acento azul/púrpura */
+}
+
+header h1 {
+    color: #007bff; /* Color de acento */
+    font-size: 3.2rem; /* Tamaño de fuente más grande */
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Sombra de texto más sutil */
+    font-weight: 700;
+    letter-spacing: 1.5px; /* Mayor espaciado entre letras */
+}
+
+header p {
+    color: #6c757d; /* Color de texto secundario */
+    font-size: 1.3rem; /* Tamaño de fuente ligeramente más grande */
+    font-weight: 400;
+}
+
+/* Controles */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px; /* Más espacio */
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 30px; /* Más padding */
+    border-radius: 20px; /* Bordes más redondeados */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Sombra más sutil */
+    border: 1px solid #dee2e6; /* Borde más suave */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.date-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-selector label {
+    font-weight: 600;
+    color: #495057; /* Color de texto más neutro */
+    font-size: 1rem;
+}
+
+.date-selector input {
+    padding: 10px 15px;
+    border: 1px solid #ced4da; /* Borde más suave */
+    border-radius: 8px; /* Bordes ligeramente menos redondeados */
+    font-size: 0.95rem;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    color: #343a40;
+}
+
+.date-selector input:focus {
+    outline: none;
+    border-color: #007bff; /* Color de acento en foco */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Sombra de foco azul */
+    background: #ffffff;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 25px; /* Más padding */
+    border: none;
+    border-radius: 8px; /* Bordes ligeramente menos redondeados */
+    cursor: pointer;
+    font-size: 1rem; /* Tamaño de fuente ligeramente más grande */
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3); /* Tonos de azul */
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+    border: 1px solid #0056b3;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px); /* Menos desplazamiento */
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+    background: linear-gradient(135deg, #0056b3, #007bff);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #5a6268); /* Tonos de gris */
+    color: white;
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+    border: 1px solid #5a6268;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+    background: linear-gradient(135deg, #5a6268, #6c757d);
+}
+
+/* Vista semanal */
+.week-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; /* Más espacio entre columnas */
+    margin-bottom: 40px;
+}
+
+.day-column {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    padding: 30px; /* Más padding */
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.08); /* Sombra más sutil */
+    border: 1px solid #e9ecef; /* Borde más suave */
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.day-column::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #6610f2, #007bff); /* Color de acento */
+}
+
+.day-column:hover {
+    transform: translateY(-5px); /* Menos desplazamiento */
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.12);
+}
+
+.day-column h3 {
+    text-align: center;
+    color: #007bff; /* Color de acento */
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e9ecef; /* Borde más suave */
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-shadow: none; /* Eliminar sombra de texto */
+}
+
+.activities-list {
+    min-height: 200px;
+}
+
+/* Actividades */
+.activity-item {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef; /* Borde más suave */
+    border-radius: 12px; /* Bordes ligeramente menos redondeados */
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #007bff, #6610f2, #007bff); /* Color de acento */
+}
+
+.activity-item:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transform: translateX(5px); /* Menos desplazamiento */
+    border-color: #007bff; /* Color de acento en hover */
+}
+
+.activity-item.predefined {
+    background: linear-gradient(135deg, #e6f2ff 0%, #d0e8ff 100%); /* Tonos de azul más claros */
+    border-color: #a7d9ff;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.08);
+}
+
+.activity-name {
+    font-weight: 500;
+    color: #343a40;
+    flex: 1;
+    min-width: 180px; /* Ajustar min-width */
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.activity-controls {
+    display: flex;
+    gap: 8px; /* Menos espacio entre botones */
+    align-items: center;
+}
+
+.btn-status {
+    padding: 7px 14px; /* Menos padding */
+    border: none;
+    border-radius: 20px; /* Menos redondeado */
+    cursor: pointer;
+    font-size: 0.85rem; /* Tamaño de fuente más pequeño */
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 80px; /* Menos min-width */
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-status::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-status:hover::before {
+    left: 100%;
+}
+
+.btn-status.pending {
+    background: linear-gradient(135deg, #ffc107, #e0a800); /* Amarillo */
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+}
+
+.btn-status.in-progress {
+    background: linear-gradient(135deg, #17a2b8, #138496); /* Cian */
+    color: white;
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.2);
+}
+
+.btn-status.completed {
+    background: linear-gradient(135deg, #28a745, #218838); /* Verde */
+    color: white;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+}
+
+.btn-status.cancelled {
+    background: linear-gradient(135deg, #dc3545, #c82333); /* Rojo */
+    color: white;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+}
+
+.btn-status:hover {
+    transform: scale(1.05); /* Menos escala */
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Nuevo estilo para el botón de edición */
+.btn-edit {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #6f42c1, #563d7c); /* Púrpura */
+    color: white;
+    box-shadow: 0 4px 15px rgba(111, 66, 193, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-edit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-edit:hover::before {
+    left: 100%;
+}
+
+.btn-edit:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Fondo más oscuro */
+    backdrop-filter: blur(4px); /* Menos blur */
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    margin: 4% auto; /* Ajustar margen */
+    padding: 35px; /* Menos padding */
+    border-radius: 18px; /* Menos redondeado */
+    width: 90%;
+    max-width: 450px; /* Menos ancho máximo */
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2); /* Sombra más sutil */
+    border: 1px solid #e9ecef; /* Borde más suave */
+    animation: modalSlideIn 0.3s ease-out; /* Animación más suave */
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #6610f2, #007bff); /* Color de acento */
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-40px); /* Menos desplazamiento */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    color: #6c757d; /* Color de cierre más neutro */
+    float: right;
+    font-size: 28px; /* Tamaño de fuente más pequeño */
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: none; /* Eliminar sombra de texto */
+}
+
+.close:hover {
+    color: #343a40; /* Color más oscuro en hover */
+    transform: scale(1.05); /* Menos escala */
+}
+
+/* Formulario */
+.form-group {
+    margin-bottom: 18px; /* Menos margen */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px; /* Menos margen */
+    font-weight: 500;
+    color: #495057; /* Color de texto más neutro */
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px; /* Menos padding */
+    border: 1px solid #ced4da; /* Borde más suave */
+    border-radius: 8px; /* Menos redondeado */
+    font-size: 0.9rem;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    color: #343a40;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    background: #ffffff;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px; /* Menos espacio */
+    justify-content: flex-end;
+    margin-top: 25px; /* Menos margen */
+}
+
+/* Reporte */
+#reportContent {
+    max-height: 350px; /* Menos altura máxima */
+    overflow-y: auto;
+}
+
+.report-section {
+    margin-bottom: 20px;
+    padding: 18px; /* Menos padding */
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 12px; /* Menos redondeado */
+    border-left: 3px solid #007bff; /* Color de acento */
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06); /* Sombra más sutil */
+}
+
+.report-section h4 {
+    color: #007bff; /* Color de acento */
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-shadow: none; /* Eliminar sombra de texto */
+}
+
+.activity-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0; /* Menos padding */
+    border-bottom: 1px solid #e9ecef;
+}
+
+.activity-summary:last-child {
+    border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px; /* Ajustar padding */
+    }
+    
+    header h1 {
+        font-size: 2.5rem; /* Ajustar tamaño de fuente */
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .week-view {
+        grid-template-columns: 1fr;
+    }
+    
+    .activity-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .activity-controls {
+        justify-content: center;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+/* Animaciones adicionales */
+.activity-item {
+    animation: fadeInUp 0.5s ease-out; /* Animación más suave */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px); /* Menos desplazamiento */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estados de las actividades */
+.activity-item.completed {
+    background: linear-gradient(135deg, #e9f7ef, #d4edda); /* Tonos de verde más suaves */
+    border-color: #28a745;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.1);
+}
+
+.activity-item.in-progress {
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2); /* Tonos de cian más suaves */
+    border-color: #17a2b8;
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.1);
+}
+
+.activity-item.cancelled {
+    background: linear-gradient(135deg, #fde8e9, #f8d7da); /* Tonos de rojo más suaves */
+    border-color: #dc3545;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.1);
+}

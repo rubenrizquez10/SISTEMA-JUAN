@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma de Actividades - Sistema de Limpieza</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗓️ Cronograma de Actividades</h1>
+            <p>Sistema de Gestión de Limpieza - Lunes a Viernes</p>
+        </header>
+
+        <div class="controls">
+            <div class="date-selector">
+                <label for="selectedDate">Seleccionar Fecha:</label>
+                <input type="date" id="selectedDate">
+            </div>
+            <button id="addActivityBtn" class="btn btn-primary">➕ Agregar Actividad</button>
+            <button id="viewReportBtn" class="btn btn-secondary">📊 Ver Reporte</button>
+        </div>
+
+        <div class="week-view">
+            <div class="day-column" data-day="monday">
+                <h3>Lunes</h3>
+                <div class="activities-list" id="monday-activities">
+                    <!-- Actividades predefinidas del lunes -->
+                    <div class="activity-item predefined" data-activity="limpieza-salon-simon-bolivar">
+                        <span class="activity-name">Limpieza de Salón Simón Bolívar</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-salon-espejos">
+                        <span class="activity-name">Limpieza de Salón los Espejos</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-salon-juan-german">
+                        <span class="activity-name">Limpieza de Salón Juan Germán Roscio</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-presidencia">
+                        <span class="activity-name">Limpieza de Área de Presidencia</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-administracion">
+                        <span class="activity-name">Limpieza de Área de Administración</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-legislacion">
+                        <span class="activity-name">Limpieza de Área de Legislación y Consultorio</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-jardines">
+                        <span class="activity-name">Limpieza de Jardines y Estacionamiento</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="recoleccion-basura">
+                        <span class="activity-name">Recolección de Basura al Camión del Aseo</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                    <div class="activity-item predefined" data-activity="limpieza-banos">
+                        <span class="activity-name">Limpieza de los Baños</span>
+                        <div class="activity-controls">
+                            <button class="btn-status pending" data-status="pending">Pendiente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-column" data-day="tuesday">
+                <h3>Martes</h3>
+                <div class="activities-list" id="tuesday-activities">
+                    <!-- Actividades se generan dinámicamente -->
+                </div>
+            </div>
+
+            <div class="day-column" data-day="wednesday">
+                <h3>Miércoles</h3>
+                <div class="activities-list" id="wednesday-activities">
+                    <!-- Actividades se generan dinámicamente -->
+                </div>
+            </div>
+
+            <div class="day-column" data-day="thursday">
+                <h3>Jueves</h3>
+                <div class="activities-list" id="thursday-activities">
+                    <!-- Actividades se generan dinámicamente -->
+                </div>
+            </div>
+
+            <div class="day-column" data-day="friday">
+                <h3>Viernes</h3>
+                <div class="activities-list" id="friday-activities">
+                    <!-- Actividades se generan dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para agregar actividad -->
+        <div id="activityModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="activityModalTitle">Agregar Nueva Actividad</h2>
+                <form id="activityForm">
+                    <input type="hidden" id="activityId">
+                    <div class="form-group">
+                        <label for="activityName">Nombre de la Actividad:</label>
+                        <input type="text" id="activityName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityDay">Día de la Semana:</label>
+                        <select id="activityDay" required>
+                            <option value="monday">Lunes</option>
+                            <option value="tuesday">Martes</option>
+                            <option value="wednesday">Miércoles</option>
+                            <option value="thursday">Jueves</option>
+                            <option value="friday">Viernes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityTime">Hora:</label>
+                        <input type="time" id="activityTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="activityDescription">Descripción (opcional):</label>
+                        <textarea id="activityDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitActivityBtn">Agregar Actividad</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal para reporte -->
+        <div id="reportModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Reporte de Actividades</h2>
+                <div id="reportContent">
+                    <!-- Contenido del reporte se genera dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
