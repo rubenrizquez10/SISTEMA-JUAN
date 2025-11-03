@@ -49,6 +49,17 @@ header h1 {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Sombra de texto más sutil */
     font-weight: 700;
     letter-spacing: 1.5px; /* Mayor espaciado entre letras */
+    display: flex; /* Usar flexbox para alinear el logo y el texto */
+    align-items: center; /* Alinear verticalmente */
+    justify-content: center; /* Centrar el contenido */
+    gap: 15px; /* Espacio entre el logo y el texto */
+}
+
+.header-logo {
+    height: 60px; /* Ajusta el tamaño del logo según sea necesario */
+    width: auto;
+    border-radius: 10px; /* Bordes ligeramente redondeados para el logo */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra sutil para el logo */
 }
 
 header p {
@@ -561,4 +572,16 @@ header p {
     background: linear-gradient(135deg, #fde8e9, #f8d7da); /* Tonos de rojo más suaves */
     border-color: #dc3545;
     box-shadow: 0 4px 15px rgba(220, 53, 69, 0.1);
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    border: 1px solid #dee2e6;
+    color: #6c757d;
+    font-size: 0.9rem;
 }
